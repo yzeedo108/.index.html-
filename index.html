@@ -1,0 +1,50 @@
+body { background: #1a1a1a; display: flex; justify-content: center; padding: 20px; }
+.phone-container { width: 350px; background: #000; border-radius: 40px; padding: 30px; color: #fff; text-align: center; border: 5px solid #333; }
+.app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+.app-btn { padding: 30px; font-size: 18px; border-radius: 20px; border: none; background: #2e7d32; color: #fff; cursor: pointer; }
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: flex; align-items: center; justify-content: center; }
+.modal-content { background: #222; padding: 30px; width: 80%; border-radius: 20px; color: white; }
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>جوال الخدمات</title>
+</head>
+<body>
+
+    <div class="phone-container">
+        <div class="header">
+            <h2>الخدمات الحكومية</h2>
+        </div>
+
+        <div class="app-grid">
+            <button class="app-btn" onclick="openApp('sadad')">سدادي</button>
+            <button class="app-btn" onclick="openApp('citizen')">صوت المواطنين</button>
+            <button class="app-btn" onclick="openApp('report')">رفع بلاغ</button>
+            <button class="app-btn" onclick="openApp('wanted')">المطلوبين</button>
+            <button class="app-btn" onclick="openApp('dates')">التقديمات</button>
+        </div>
+    </div>
+
+    <div id="app-window" class="modal" style="display:none;">
+        <div class="modal-content">
+            <button onclick="closeApp()">إغلاق</button>
+            <div id="app-body"></div>
+        </div>
+    </div>
+
+<script>
+function openApp(id) {
+    let body = document.getElementById('app-body');
+    document.getElementById('app-window').style.display = 'block';
+    
+    // محتوى التطبيقات مع روابط الديسكورد المطلوبة
+    if(id === 'sadad') body.innerHTML = '<h2>سدادي</h2><input placeholder="روبلوكس"><button>سداد</button>';
+    if(id === 'report') body.innerHTML = '<h2>رفع بلاغ</h2><textarea placeholder="وصف البلاغ"></textarea><button>إرسال</button>';
+    if(id === 'dates') body.innerHTML = '<h2>التقديمات</h2><a href="https://discord.gg/GD5nn7gTC" target="_blank">رابط تقديم الوزارة</a>';
+}
+function closeApp() { document.getElementById('app-window').style.display = 'none'; }
+</script>
+</body>
+</html>
